@@ -1,8 +1,8 @@
 import { Avatar } from '../ui';
 
 const SIZES = {
-  xs: { avatar: 'xs', ring: 'ring-2 ring-dark-800', overlap: '-space-x-1.5' },
-  sm: { avatar: 'sm', ring: 'ring-2 ring-dark-800', overlap: '-space-x-2' },
+  xs: { avatar: 'xs', ring: 'ring-2 ring-surface', overlap: '-space-x-1.5' },
+  sm: { avatar: 'sm', ring: 'ring-2 ring-surface', overlap: '-space-x-2' },
 };
 
 export default function AvatarStack({
@@ -32,7 +32,7 @@ export default function AvatarStack({
         ))}
       </div>
       {overflow > 0 && (
-        <span className="ml-1.5 text-[10px] font-medium text-slate-500">+{overflow}</span>
+        <span className="ml-1.5 text-[10px] font-medium text-ink-muted">+{overflow}</span>
       )}
     </div>
   );

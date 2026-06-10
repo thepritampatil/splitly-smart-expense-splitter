@@ -42,6 +42,17 @@ public class SettlementService {
                 .collect(Collectors.toList());
     }
 
+    public List<SettlementDto> getMySettlements(SettlementStatus status, int limit) {
+        User current = authUtil.getCurrentUser();
+        int cap = Math.min(Math.max(limit, 1), 100);
+        return settlementRepository.findAllByUserId(current.getId()).stream()
+                .filter(s -> status == null || s.getStatus() == status)
+                .sorted(Comparator.comparing(Settlement::getCreatedAt).reversed())
+                .limit(cap)
+                .map(SettlementDto::from)
+                .collect(Collectors.toList());
+    }
+
     public List<DebtDto> getOptimizedDebts(Long groupId) {
         return getOptimizationSummary(groupId).transactions;
     }

@@ -6,20 +6,20 @@ services:
     image: postgres:15-alpine
     container_name: splitly-db
     environment:
-      POSTGRES_DB: splitlydb
-      POSTGRES_USER: splitly
-      POSTGRES_PASSWORD: splitly_password
+      POSTGRES_DB: splitly_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U splitly -d splitlydb"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d splitly_db"]
       interval: 10s
       timeout: 5s
       retries: 5
 
-  # Spring Boot Backend
+  # Spring Boot Backend (Production)
   backend:
     build: ./backend
     container_name: splitly-backend
@@ -27,10 +27,28 @@ services:
       - "8080:8080"
     environment:
       SPRING_PROFILE: prod
-      DATABASE_URL: jdbc:postgresql://postgres:5432/splitlydb
-      DB_USERNAME: splitly
-      DB_PASSWORD: splitly_password
+      DATABASE_URL: jdbc:postgresql://postgres:5432/splitly_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres_password
       JWT_SECRET: splitly_docker_jwt_secret_key_32chars_min
+      CORS_ORIGINS: http://localhost:3000,http://frontend:80
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+
+  # Spring Boot Backend (Development)
+  backend-dev:
+    build: ./backend
+    container_name: splitly-backend-dev
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_PROFILE: dev
+      DATABASE_URL: jdbc:postgresql://postgres:5432/splitly_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres_password
+      JWT_SECRET: splitly_dev_jwt_secret_key_32chars_min
       CORS_ORIGINS: http://localhost:3000,http://frontend:80
     depends_on:
       postgres:

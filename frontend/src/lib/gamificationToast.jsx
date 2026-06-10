@@ -6,14 +6,14 @@ export function showBadgeUnlockToast(badgeType) {
   toast.custom(
     (t) => (
       <div
-        className={`flex items-center gap-3 rounded-xl border border-white/10 bg-dark-800/95 px-4 py-3 shadow-xl backdrop-blur-md
+        className={`flex items-center gap-3 rounded-xl border border-brand-200 bg-surface px-4 py-3 shadow-card
           ${t.visible ? 'animate-in' : ''}`}
         style={{ maxWidth: 320 }}
       >
         <span className="text-2xl">{meta.emoji}</span>
         <div>
-          <p className="text-xs font-medium text-brand-300">Badge unlocked</p>
-          <p className="text-sm font-semibold text-white">{meta.label}</p>
+          <p className="text-xs font-medium text-brand-600">Badge unlocked</p>
+          <p className="text-sm font-semibold text-ink">{meta.label}</p>
         </div>
       </div>
     ),

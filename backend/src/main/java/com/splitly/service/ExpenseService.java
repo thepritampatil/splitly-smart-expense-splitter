@@ -136,6 +136,15 @@ public class ExpenseService {
         return balanceCalculationService.calculateGroupBalances(groupId);
     }
 
+    public List<ExpenseDto> getRecentForCurrentUser(int limit) {
+        User current = authUtil.getCurrentUser();
+        int cap = Math.min(Math.max(limit, 1), 50);
+        return expenseRepository.findExpensesByUserId(current.getId()).stream()
+                .limit(cap)
+                .map(this::toDto)
+                .collect(Collectors.toList());
+    }
+
     public SplitPreviewResponse previewSplit(CreateExpenseRequest req) {
         User current = authUtil.getCurrentUser();
         balanceCalculationService.verifyMember(req.groupId, current.getId());

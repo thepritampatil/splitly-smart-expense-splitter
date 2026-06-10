@@ -25,32 +25,46 @@ export default function InviteMemberModal({ groupId, onClose }) {
     <Modal title="Invite Member" onClose={onClose} size="sm">
       <FormField label="Search by name or email">
         <div className="relative">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-          <input value={query} onChange={e => setQuery(e.target.value)}
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
             placeholder="name or email@example.com"
-            className="input-field pl-8 text-sm" autoFocus />
+            className="input-field pl-8 text-sm"
+            autoFocus
+          />
           {query && (
-            <button onClick={() => { setQuery(''); clearSearch(); }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white">
+            <button
+              type="button"
+              onClick={() => { setQuery(''); clearSearch(); }}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted transition-colors hover:text-ink-secondary"
+            >
               <X size={13} />
             </button>
           )}
         </div>
       </FormField>
 
-      {searching && <p className="text-xs text-slate-500 py-2 text-center">Searching…</p>}
+      {searching && <p className="py-2 text-center text-xs text-ink-muted">Searching…</p>}
 
       {searchResults.length > 0 && (
         <div className="mt-2 space-y-1">
-          {searchResults.map(u => (
-            <div key={u.id} className="flex items-center gap-2.5 p-2.5 rounded-lg bg-dark-700 border border-white/5">
+          {searchResults.map((u) => (
+            <div
+              key={u.id}
+              className="flex items-center gap-2.5 rounded-xl border border-line bg-canvas/50 p-2.5"
+            >
               <Avatar src={u.avatar} name={u.fullName} size="sm" />
-              <div className="flex-1 min-w-0">
-                <p className="text-sm text-white truncate">{u.fullName}</p>
-                <p className="text-xs text-slate-500 truncate">{u.email}</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm text-ink">{u.fullName}</p>
+                <p className="truncate text-xs text-ink-muted">{u.email}</p>
               </div>
-              <button onClick={() => handleInvite(u.email)} disabled={loading}
-                className="btn-primary text-xs py-1.5 px-3">
+              <button
+                type="button"
+                onClick={() => handleInvite(u.email)}
+                disabled={loading}
+                className="btn-primary px-3 py-1.5 text-xs"
+              >
                 Invite
               </button>
             </div>
@@ -58,22 +72,25 @@ export default function InviteMemberModal({ groupId, onClose }) {
         </div>
       )}
 
-      {/* Direct email invite */}
       {query.includes('@') && searchResults.length === 0 && (
-        <div className="mt-3 p-3 rounded-lg bg-dark-700 border border-white/5">
-          <p className="text-xs text-slate-400 mb-2">Send invite to:</p>
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-white">{query}</p>
-            <button onClick={() => handleInvite(query)} disabled={loading}
-              className="btn-primary text-xs py-1.5 px-3">
+        <div className="mt-3 rounded-xl border border-line bg-brand-50/40 p-3">
+          <p className="mb-2 text-xs text-ink-secondary">Send invite to:</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="truncate text-sm text-ink">{query}</p>
+            <button
+              type="button"
+              onClick={() => handleInvite(query)}
+              disabled={loading}
+              className="btn-primary shrink-0 px-3 py-1.5 text-xs"
+            >
               Send Invite
             </button>
           </div>
         </div>
       )}
 
-      <p className="text-xs text-slate-600 mt-3">
-        The user must have a Splitly account. They'll need to accept the invite.
+      <p className="mt-3 text-xs text-ink-muted">
+        The user must have a Splitly account. They&apos;ll need to accept the invite.
       </p>
     </Modal>
   );

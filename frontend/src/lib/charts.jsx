@@ -1,12 +1,12 @@
 /** Shared Recharts helpers — dashboard & analytics */
 
-export const CHART_COLORS = ['#6366f1', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#06b6d4', '#84cc16'];
+export const CHART_COLORS = ['#7C5CFF', '#14B8A6', '#F59E0B', '#EF4444', '#9B7BFF', '#22C55E', '#64748B'];
 
 export function ChartTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-white/10 bg-dark-700/95 px-3 py-2 text-sm shadow-glass backdrop-blur-md">
-      {label && <p className="mb-1 text-xs text-slate-400">{label}</p>}
+    <div className="rounded-xl border border-line bg-surface px-3 py-2 text-sm shadow-elevated">
+      {label && <p className="mb-1 text-xs text-ink-secondary">{label}</p>}
       {payload.map((p, i) => (
         <p key={i} style={{ color: p.color || p.fill }} className="font-medium">
           ₹{Number(p.value).toLocaleString('en-IN', { minimumFractionDigits: 0 })}

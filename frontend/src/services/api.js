@@ -31,8 +31,8 @@ api.interceptors.response.use(
 
     if (status === 401 && !isAuthRoute) {
       localStorage.removeItem('splitly_token');
-      localStorage.removeItem('splitly_user');
-      window.location.href = '/login';
+      localStorage.removeItem('splitly_auth');
+      window.location.href = '/';
       return Promise.reject(error);
     }
 
@@ -60,10 +60,11 @@ export const authAPI = {
 // USERS
 // =============================================
 export const userAPI = {
-  getMe:         ()       => api.get('/users/me'),
-  updateProfile: (data)   => api.put('/users/me', data),
-  search:        (query)  => api.get('/users/search', { params: { query } }),
-  getFriends:    ()       => api.get('/friends'),
+  getMe:                ()       => api.get('/users/me'),
+  updateProfile:        (data)   => api.put('/users/me', data),
+  search:               (query)  => api.get('/users/search', { params: { query } }),
+  getFriends:           ()       => api.get('/friends'),
+  getFinancialSummary:  (params) => api.get('/users/me/financial-summary', { params }),
 };
 
 // =============================================
@@ -84,6 +85,7 @@ export const groupAPI = {
 // EXPENSES
 // =============================================
 export const expenseAPI = {
+  getMyRecent: (limit = 20) => api.get('/expenses/me/recent', { params: { limit } }),
   getByGroup: (groupId)    => api.get(`/expenses/group/${groupId}`),
   create:     (data)       => api.post('/expenses', data),
   update:     (id, data)   => api.put(`/expenses/${id}`, data),
@@ -96,6 +98,7 @@ export const expenseAPI = {
 // SETTLEMENTS
 // =============================================
 export const settlementAPI = {
+  getMy:         (params)  => api.get('/settlements/me', { params }),
   getByGroup:    (groupId) => api.get(`/settlements/group/${groupId}`),
   getOptimized:  (groupId) => api.get(`/settlements/group/${groupId}/optimized`),
   getOptimizationSummary: (groupId) => api.get(`/settlements/group/${groupId}/optimized/summary`),
@@ -108,8 +111,10 @@ export const settlementAPI = {
 // ANALYTICS
 // =============================================
 export const analyticsAPI = {
-  getMonthly:  (groupId) => api.get(`/analytics/monthly/${groupId}`),
-  getCategory: (groupId) => api.get(`/analytics/category/${groupId}`),
+  getMyMonthly:  ()        => api.get('/analytics/me/monthly'),
+  getMyCategory: ()        => api.get('/analytics/me/category'),
+  getMonthly:    (groupId) => api.get(`/analytics/monthly/${groupId}`),
+  getCategory:   (groupId) => api.get(`/analytics/category/${groupId}`),
 };
 
 // =============================================

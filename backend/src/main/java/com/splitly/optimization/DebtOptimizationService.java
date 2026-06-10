@@ -32,16 +32,6 @@ public class DebtOptimizationService {
             userNames.put(b.userId, b.fullName);
         }
 
-        List<Settlement> completedSettlements = settlementRepository
-                .findByGroupIdAndStatus(groupId, SettlementStatus.COMPLETED);
-
-        for (Settlement s : completedSettlements) {
-            Long payerId = s.getPayer().getId();
-            Long receiverId = s.getReceiver().getId();
-            netBalances.merge(payerId, s.getAmount(), BigDecimal::add);
-            netBalances.merge(receiverId, s.getAmount().negate(), BigDecimal::add);
-        }
-
         List<DebtOptimizationAlgorithm.Transaction> txns = algorithm.optimize(netBalances, userNames);
 
         List<DebtDto> debts = txns.stream().map(t -> DebtDto.builder()

@@ -1,0 +1,12 @@
+export { default as DashboardHero } from './DashboardHero';
+export { default as DashboardKpiGrid } from './DashboardKpiGrid';
+export { default as DashboardGamificationPanel } from './DashboardGamificationPanel';
+export { default as DashboardUpcomingSettlements } from './DashboardUpcomingSettlements';
+export { default as DashboardRightRail } from './DashboardRightRail';
+export { default as DashboardStreakCard } from './DashboardStreakCard';
+export { default as DashboardGroupOverview } from './DashboardGroupOverview';
+export { default as DashboardSmartInsights } from './DashboardSmartInsights';
+export { default as DashboardRecentExpenses } from './DashboardRecentExpenses';
+export { default as DashboardRecentSettlements } from './DashboardRecentSettlements';
+export { default as DashboardActivitySection } from './DashboardActivitySection';
+export { default as DashboardInsightsSection } from './DashboardInsightsSection';

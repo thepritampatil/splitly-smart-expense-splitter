@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { useAuthStore } from './store';
+import { useTheme } from './context/ThemeContext';
 import AppLayout from './components/layouts/AppLayout';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
@@ -26,37 +27,51 @@ function GuestRoute({ children }) {
 
 function RootRoute() {
   const isAuthenticated = useAuthStore(s => s.isAuthenticated);
-  return isAuthenticated ? <Navigate to="/dashboard" replace /> : <Navigate to="/welcome" replace />;
+  if (isAuthenticated) return <Navigate to="/dashboard" replace />;
+  return <LandingPage />;
+}
+
+function ThemeAwareToaster() {
+  const { isDark } = useTheme();
+  return (
+    <Toaster
+      position="top-right"
+      toastOptions={{
+        style: {
+          background: isDark ? '#1E293B' : '#FFFFFF',
+          color: isDark ? '#F1F5F9' : '#0F172A',
+          border: isDark ? '1px solid #334155' : '1px solid #E5E7EB',
+          borderRadius: '12px',
+          fontSize: '14px',
+          boxShadow: isDark
+            ? '0 4px 16px rgba(0, 0, 0, 0.4)'
+            : '0 4px 16px rgba(15, 23, 42, 0.08)',
+        },
+        success: {
+          iconTheme: { primary: '#22C55E', secondary: isDark ? '#1E293B' : '#FFFFFF' },
+        },
+        error: {
+          iconTheme: { primary: '#EF4444', secondary: isDark ? '#1E293B' : '#FFFFFF' },
+        },
+        duration: 3500,
+      }}
+    />
+  );
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          style: {
-            background: '#1a1a24',
-            color: '#f8fafc',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: '10px',
-            fontSize: '14px',
-          },
-          success: { iconTheme: { primary: '#10b981', secondary: '#0a0a0f' } },
-          error:   { iconTheme: { primary: '#f43f5e', secondary: '#0a0a0f' } },
-          duration: 3500,
-        }}
-      />
+      <ThemeAwareToaster />
       <Routes>
         {/* Public */}
         <Route path="/" element={<RootRoute />} />
-        <Route path="/welcome" element={<LandingPage />} />
+        <Route path="/welcome" element={<Navigate to="/" replace />} />
         <Route path="/login"  element={<GuestRoute><LoginPage /></GuestRoute>} />
         <Route path="/signup" element={<GuestRoute><SignupPage /></GuestRoute>} />
 
         {/* Protected */}
         <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-          <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard"            element={<Dashboard />} />
           <Route path="groups"               element={<GroupsPage />} />
           <Route path="groups/:id"           element={<GroupDetailPage />} />

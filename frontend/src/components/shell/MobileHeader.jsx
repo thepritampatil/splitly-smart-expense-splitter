@@ -1,43 +1,34 @@
 import { useLocation, Link } from 'react-router-dom';
-import { Bell, MoreHorizontal } from 'lucide-react';
+import { Bell, MoreHorizontal, Menu } from 'lucide-react';
+import { getPageTitle } from '../../config/navConfig';
 
-const TITLES = {
-  '/dashboard': 'Home',
-  '/groups': 'Groups',
-  '/settlements': 'Settlements',
-  '/analytics': 'Analytics',
-  '/activity': 'Activity',
-  '/settings': 'Settings',
-  '/invites': 'Invites',
-};
-
-function getTitle(pathname) {
-  if (pathname.startsWith('/groups/')) return 'Group';
-  return TITLES[pathname] || 'Splitly';
-}
-
-export default function MobileHeader({ user, inviteCount = 0, onOpenMore }) {
+export default function MobileHeader({ inviteCount = 0, onOpenMore, onOpenSidebar }) {
   const { pathname } = useLocation();
-  const title = getTitle(pathname);
+  const title = getPageTitle(pathname, 'mobile');
 
   return (
-    <header className="mobile-header flex flex-shrink-0 items-center justify-between gap-3 px-4 lg:hidden">
-      <div className="flex min-w-0 items-center gap-2.5">
-        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-white">
-          S
-        </div>
-        <h1 className="truncate text-base font-semibold text-white">{title}</h1>
+    <header className="mobile-header flex flex-shrink-0 items-center justify-between gap-2 px-3 md:hidden">
+      <div className="flex min-w-0 items-center gap-2">
+        <button
+          type="button"
+          onClick={onOpenSidebar}
+          aria-label="Open navigation menu"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas hover:text-ink touch-manipulation"
+        >
+          <Menu size={22} />
+        </button>
+        <h1 className="truncate text-base font-semibold text-ink">{title}</h1>
       </div>
 
-      <div className="flex flex-shrink-0 items-center gap-1">
+      <div className="flex flex-shrink-0 items-center gap-0.5">
         <Link
           to="/invites"
           aria-label={`Invitations${inviteCount ? `, ${inviteCount} pending` : ''}`}
-          className="relative flex h-11 w-11 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-white/5 hover:text-white touch-manipulation"
+          className="relative flex h-11 w-11 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas hover:text-ink touch-manipulation"
         >
           <Bell size={20} />
           {inviteCount > 0 && (
-            <span className="absolute right-2 top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
+            <span className="absolute right-2 top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">
               {inviteCount > 9 ? '9+' : inviteCount}
             </span>
           )}
@@ -46,17 +37,10 @@ export default function MobileHeader({ user, inviteCount = 0, onOpenMore }) {
           type="button"
           onClick={onOpenMore}
           aria-label="More options"
-          className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-white/5 hover:text-white touch-manipulation"
+          className="flex h-11 w-11 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas hover:text-ink touch-manipulation"
         >
           <MoreHorizontal size={20} />
         </button>
-        <Link to="/settings" aria-label="Profile settings" className="touch-manipulation">
-          <img
-            src={user?.avatar}
-            alt=""
-            className="h-9 w-9 rounded-full bg-dark-600 ring-2 ring-brand-500/30"
-          />
-        </Link>
       </div>
     </header>
   );

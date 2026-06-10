@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 export default function BadgeGrid({ badges = [], emptyMessage = 'No badges yet — keep splitting and settling!' }) {
   if (!badges.length) {
-    return <p className="py-6 text-center text-xs text-slate-500">{emptyMessage}</p>;
+    return <p className="py-6 text-center text-xs text-ink-muted">{emptyMessage}</p>;
   }
 
   return (

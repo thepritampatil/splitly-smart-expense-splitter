@@ -82,3 +82,19 @@ export const chartReveal = {
 
 /** Recharts defaults (when motion not reduced) */
 export const CHART_ANIMATION_MS = 800;
+
+/** Gentle float for hero visuals */
+export const floatY = {
+  animate: {
+    y: [0, -8, 0],
+    transition: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
+  },
+};
+
+/** Card entrance with spring */
+export const cardReveal = {
+  initial: { opacity: 0, y: 20, scale: 0.98 },
+  whileInView: { opacity: 1, y: 0, scale: 1 },
+  viewport: { once: true, margin: '-40px' },
+  transition: { duration: 0.45, ease: easeOut },
+};

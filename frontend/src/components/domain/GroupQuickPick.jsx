@@ -20,8 +20,8 @@ export default function GroupQuickPick({ groups, selectedId, onSelect }) {
             whileTap={{ scale: 0.97 }}
             className={`flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-all
               ${active
-                ? `border-white/20 bg-gradient-to-r ${theme.gradient} text-white shadow-lg ${theme.glow}`
-                : 'border-white/[0.06] bg-white/[0.03] text-slate-400 hover:border-white/10 hover:text-slate-200'
+                ? `border-brand-200 bg-gradient-to-r ${theme.gradient} text-brand-800 shadow-md ${theme.glow}`
+                : 'border-line bg-surface text-ink-secondary hover:border-brand-200 hover:text-ink'
               }`}
           >
             <span>{emoji}</span>

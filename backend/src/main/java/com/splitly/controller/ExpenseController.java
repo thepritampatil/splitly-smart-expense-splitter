@@ -17,6 +17,12 @@ public class ExpenseController {
 
     private final ExpenseService expenseService;
 
+    @GetMapping("/me/recent")
+    public ResponseEntity<List<ExpenseDto>> getMyRecentExpenses(
+            @RequestParam(defaultValue = "20") int limit) {
+        return ResponseEntity.ok(expenseService.getRecentForCurrentUser(limit));
+    }
+
     @GetMapping("/group/{groupId}")
     public ResponseEntity<List<ExpenseDto>> getGroupExpenses(@PathVariable Long groupId) {
         return ResponseEntity.ok(expenseService.getGroupExpenses(groupId));

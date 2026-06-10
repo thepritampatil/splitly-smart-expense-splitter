@@ -12,10 +12,11 @@ export default function GroupHeader({
   onEdit,
 }) {
   const navigate = useNavigate();
-  const typeConfig = GROUP_TYPE_CONFIG[group.type] || GROUP_TYPE_CONFIG.OTHER;
-  const theme = getGroupTheme(group.type);
+  const groupType = group.type || group.groupType;
+  const typeConfig = GROUP_TYPE_CONFIG[groupType] || GROUP_TYPE_CONFIG.OTHER;
+  const theme = getGroupTheme(groupType);
   const emoji = group.avatar?.length <= 2 ? group.avatar : typeConfig.emoji;
-  const members = group.members?.filter(m => m.status === 'ACCEPTED') || group.members || [];
+  const members = group.members?.filter((m) => m.status === 'ACCEPTED') || group.members || [];
   const displayMembers = members.slice(0, 5);
   const overflow = members.length - displayMembers.length;
 
@@ -23,29 +24,28 @@ export default function GroupHeader({
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`relative mb-5 overflow-hidden rounded-2xl border border-white/[0.06] shadow-glass ${theme.glow}`}
+      className={`relative mb-5 overflow-hidden rounded-3xl border border-line shadow-card ${theme.glow}`}
     >
       <div className={`absolute inset-0 bg-gradient-to-br ${theme.gradient}`} aria-hidden />
       <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.06),transparent_55%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.5),transparent_55%)]"
         aria-hidden
       />
-      <div className="absolute inset-0 bg-dark-900/50 backdrop-blur-[1px]" aria-hidden />
 
-      <div className="relative p-4 sm:p-5">
+      <div className="relative p-4 sm:p-6">
         <div className="mb-4 flex items-start gap-3">
           <button
             type="button"
             onClick={() => navigate('/groups')}
             aria-label="Back to groups"
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-dark-900/40 text-slate-300 backdrop-blur-md transition-colors hover:bg-white/10 hover:text-white touch-manipulation"
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-line bg-surface/80 text-ink-secondary shadow-sm backdrop-blur-sm transition-colors hover:bg-canvas hover:text-ink touch-manipulation"
           >
             <ArrowLeft size={18} />
           </button>
 
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <div
-              className={`flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-dark-900/50 text-3xl shadow-lg backdrop-blur-md ring-2 ${theme.ring}`}
+              className={`flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl border border-line bg-surface text-3xl shadow-md ring-2 ${theme.ring}`}
             >
               {emoji}
             </div>
@@ -55,10 +55,10 @@ export default function GroupHeader({
               >
                 {typeConfig.emoji} {typeConfig.label}
               </span>
-              <h1 className="font-display truncate text-xl font-bold text-white sm:text-2xl">
+              <h1 className="font-display truncate text-xl font-bold text-ink sm:text-2xl">
                 {group.groupName}
               </h1>
-              <p className="mt-0.5 text-xs text-slate-400 sm:text-sm">
+              <p className="mt-0.5 text-xs text-ink-secondary sm:text-sm">
                 {members.length} members · ₹{Number(group.totalExpenses || 0).toLocaleString('en-IN')} total
               </p>
             </div>
@@ -78,7 +78,7 @@ export default function GroupHeader({
                   type="button"
                   onClick={onEdit}
                   aria-label="Group settings"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-dark-900/40 text-slate-400 backdrop-blur-md hover:bg-white/10 hover:text-white touch-manipulation"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface/80 text-ink-muted shadow-sm hover:bg-canvas hover:text-ink touch-manipulation"
                 >
                   <Settings size={16} />
                 </button>
@@ -91,7 +91,7 @@ export default function GroupHeader({
         </div>
 
         {group.description && (
-          <p className="mb-3 line-clamp-2 text-sm text-slate-400">{group.description}</p>
+          <p className="mb-3 line-clamp-2 text-sm text-ink-secondary">{group.description}</p>
         )}
 
         {displayMembers.length > 0 && (
@@ -103,12 +103,12 @@ export default function GroupHeader({
                   src={m.user?.avatar}
                   name={m.user?.fullName}
                   size="sm"
-                  className="ring-2 ring-dark-800"
+                  className="ring-2 ring-surface"
                 />
               ))}
             </div>
             {overflow > 0 && (
-              <span className="text-xs font-medium text-slate-500">+{overflow} more</span>
+              <span className="text-xs font-medium text-ink-muted">+{overflow} more</span>
             )}
             <span className={`ml-auto text-xs font-medium ${theme.accent}`}>
               {typeConfig.emoji} Your space

@@ -1,46 +1,56 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        dark: {
-          950: '#06060a',
-          900: '#0a0a0f',
-          800: '#111118',
-          700: '#1a1a24',
-          600: '#22222f',
-          500: '#2d2d3d',
-          400: '#3d3d52',
+        canvas: 'rgb(var(--rgb-canvas) / <alpha-value>)',
+        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+        ink: {
+          DEFAULT: 'rgb(var(--rgb-ink) / <alpha-value>)',
+          secondary: 'rgb(var(--rgb-ink-secondary) / <alpha-value>)',
+          muted: 'rgb(var(--rgb-ink-muted) / <alpha-value>)',
         },
+        line: 'rgb(var(--rgb-line) / <alpha-value>)',
         brand: {
-          50:  '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
+          50: 'rgb(var(--rgb-brand-50) / <alpha-value>)',
+          100: 'rgb(var(--rgb-brand-100) / <alpha-value>)',
+          200: 'rgb(var(--rgb-brand-200) / <alpha-value>)',
+          300: 'rgb(var(--rgb-brand-300) / <alpha-value>)',
+          400: 'rgb(var(--rgb-brand-400) / <alpha-value>)',
+          500: 'rgb(var(--rgb-brand-500) / <alpha-value>)',
+          600: 'rgb(var(--rgb-brand-600) / <alpha-value>)',
+          700: 'rgb(var(--rgb-brand-700) / <alpha-value>)',
+          800: 'rgb(var(--rgb-brand-800) / <alpha-value>)',
+          900: 'rgb(var(--rgb-brand-900) / <alpha-value>)',
         },
-        emerald: {
-          400: '#34d399',
-          500: '#10b981',
+        accent: {
+          DEFAULT: 'rgb(var(--rgb-accent) / <alpha-value>)',
+          light: 'rgb(var(--rgb-accent-light) / <alpha-value>)',
+          dark: 'rgb(var(--rgb-accent-dark) / <alpha-value>)',
         },
-        rose: {
-          400: '#fb7185',
-          500: '#f43f5e',
+        success: {
+          DEFAULT: 'rgb(var(--rgb-success) / <alpha-value>)',
+          light: 'rgb(var(--rgb-success-light) / <alpha-value>)',
         },
-        amber: {
-          400: '#fbbf24',
-          500: '#f59e0b',
+        warning: {
+          DEFAULT: 'rgb(var(--rgb-warning) / <alpha-value>)',
+          light: 'rgb(var(--rgb-warning-light) / <alpha-value>)',
+        },
+        danger: {
+          DEFAULT: 'rgb(var(--rgb-danger) / <alpha-value>)',
+          light: 'rgb(var(--rgb-danger-light) / <alpha-value>)',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['3.5rem', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'display-md': ['2.75rem', { lineHeight: '1.15', letterSpacing: '-0.025em', fontWeight: '700' }],
+        section: ['1.75rem', { lineHeight: '1.25', letterSpacing: '-0.02em', fontWeight: '600' }],
       },
       borderRadius: {
         '2xl': '1rem',
@@ -48,17 +58,18 @@ export default {
         '4xl': '1.5rem',
       },
       boxShadow: {
-        glass: '0 4px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04) inset',
-        'glass-lg': '0 12px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05) inset',
-        'glow-brand': '0 0 48px rgba(99, 102, 241, 0.18)',
-        'glow-sm': '0 0 24px rgba(99, 102, 241, 0.12)',
+        card: 'var(--shadow-card)',
+        'card-hover': 'var(--shadow-card-hover)',
+        elevated: 'var(--shadow-elevated)',
+        'glow-brand': 'var(--shadow-glow-brand)',
+        'glow-sm': 'var(--shadow-glow-sm)',
+        glass: 'var(--shadow-glass)',
+        'glass-lg': 'var(--shadow-glass-lg)',
       },
       backgroundImage: {
-        'mesh-app': `
-          radial-gradient(ellipse 90% 60% at 50% -30%, rgba(99, 102, 241, 0.14), transparent 55%),
-          radial-gradient(ellipse 50% 40% at 100% 0%, rgba(139, 92, 246, 0.08), transparent 50%),
-          radial-gradient(ellipse 40% 35% at 0% 100%, rgba(16, 185, 129, 0.05), transparent 45%)
-        `,
+        'mesh-app': 'var(--bg-mesh-app)',
+        'gradient-primary': 'var(--bg-gradient-primary)',
+        'gradient-hero': 'var(--bg-gradient-hero)',
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

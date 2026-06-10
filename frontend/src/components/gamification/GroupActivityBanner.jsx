@@ -9,12 +9,12 @@ export default function GroupActivityBanner({ insights, loading }) {
     <motion.div
       initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mb-4 flex items-center gap-3 rounded-xl border border-brand-500/20 bg-brand-500/8 px-4 py-3"
+      className="mb-4 flex items-center gap-3 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3"
     >
-      <Sparkles size={18} className="shrink-0 text-brand-400" />
+      <Sparkles size={18} className="shrink-0 text-brand-600" />
       <div className="min-w-0">
-        <p className="text-sm font-medium text-white">{insights.headline}</p>
-        <p className="text-xs text-slate-500">
+        <p className="text-sm font-medium text-ink">{insights.headline}</p>
+        <p className="text-xs text-ink-secondary">
           {insights.weeklyExpenses} expenses · {insights.weeklySettlements} settlements this week
         </p>
       </div>

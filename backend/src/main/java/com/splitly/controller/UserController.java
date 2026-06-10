@@ -1,7 +1,9 @@
 package com.splitly.controller;
 
+import com.splitly.dto.FinancialSummaryDto;
 import com.splitly.dto.UpdateProfileRequest;
 import com.splitly.dto.UserDto;
+import com.splitly.service.UserFinancialService;
 import com.splitly.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +17,13 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private final UserFinancialService userFinancialService;
+
+    @GetMapping("/me/financial-summary")
+    public ResponseEntity<FinancialSummaryDto> getFinancialSummary(
+            @RequestParam(required = false) Long groupId) {
+        return ResponseEntity.ok(userFinancialService.getFinancialSummary(groupId));
+    }
 
     @GetMapping("/me")
     public ResponseEntity<UserDto> getMe() {

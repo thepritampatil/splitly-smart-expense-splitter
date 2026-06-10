@@ -1,6 +1,7 @@
 package com.splitly.controller;
 
 import com.splitly.dto.*;
+import com.splitly.model.SettlementStatus;
 import com.splitly.service.SettlementService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,13 @@ import java.util.List;
 public class SettlementController {
 
     private final SettlementService settlementService;
+
+    @GetMapping("/me")
+    public ResponseEntity<List<SettlementDto>> getMySettlements(
+            @RequestParam(required = false) SettlementStatus status,
+            @RequestParam(defaultValue = "50") int limit) {
+        return ResponseEntity.ok(settlementService.getMySettlements(status, limit));
+    }
 
     @GetMapping("/group/{groupId}")
     public ResponseEntity<List<SettlementDto>> getGroupSettlements(@PathVariable Long groupId) {

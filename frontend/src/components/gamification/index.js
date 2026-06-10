@@ -10,3 +10,6 @@ export { default as GroupActivityBanner } from './GroupActivityBanner';
 export { default as ActivityHeatWidget } from './ActivityHeatWidget';
 export { default as LeaderboardCard } from './LeaderboardCard';
 export { default as ProfileBadgeSection } from './ProfileBadgeSection';
+export { default as LevelBadge } from './LevelBadge';
+export { default as GamificationStatPill } from './GamificationStatPill';
+export { default as GamificationHubPanel } from './GamificationHubPanel';

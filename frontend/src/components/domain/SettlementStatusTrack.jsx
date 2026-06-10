@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 const STEPS = [
   { key: 'PENDING', label: 'Pending', emoji: '⏳' },
   { key: 'PROCESSING', label: 'Sent', emoji: '💸' },
@@ -20,27 +22,30 @@ export default function SettlementStatusTrack({ status = 'PENDING' }) {
             <div className="flex w-full items-center">
               {i > 0 && (
                 <div
-                  className={`h-0.5 flex-1 ${done || active ? 'bg-brand-500/50' : 'bg-dark-600'}`}
+                  className={`h-0.5 flex-1 transition-colors ${done ? 'bg-success' : active ? 'bg-brand-300' : 'bg-line'}`}
                 />
               )}
-              <div
-                className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs transition-all
-                  ${done ? 'bg-emerald-500/20 ring-1 ring-emerald-500/40' : ''}
-                  ${active ? 'bg-brand-500/25 ring-2 ring-brand-400/50 scale-110' : ''}
-                  ${pending ? 'bg-dark-700 ring-1 ring-white/5' : ''}`}
+              <motion.div
+                layout
+                className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs transition-all
+                  ${done ? 'bg-success-light ring-2 ring-success/30' : ''}
+                  ${active ? 'bg-brand-100 ring-2 ring-brand-400 scale-110 shadow-sm' : ''}
+                  ${pending ? 'bg-canvas ring-1 ring-line' : ''}`}
                 title={step.label}
+                animate={active ? { scale: [1, 1.08, 1] } : {}}
+                transition={{ duration: 0.4 }}
               >
                 {step.emoji}
-              </div>
+              </motion.div>
               {i < STEPS.length - 1 && (
                 <div
-                  className={`h-0.5 flex-1 ${done ? 'bg-emerald-500/40' : 'bg-dark-600'}`}
+                  className={`h-0.5 flex-1 transition-colors ${done ? 'bg-success' : 'bg-line'}`}
                 />
               )}
             </div>
             <span
-              className={`mt-1 text-[9px] font-medium uppercase tracking-wide
-                ${active ? 'text-brand-300' : done ? 'text-emerald-400/80' : 'text-slate-600'}`}
+              className={`mt-1.5 text-[9px] font-semibold uppercase tracking-wide
+                ${active ? 'text-brand-600' : done ? 'text-success' : 'text-ink-muted'}`}
             >
               {step.label}
             </span>

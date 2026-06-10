@@ -23,13 +23,13 @@ export default function PageTitle({
             <span className="text-gradient">{title}</span>
           </h1>
         ) : (
-          <h1 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <h1 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
             {emoji && <span className="mr-1.5">{emoji}</span>}
             {title}
           </h1>
         )}
         {subtitle && (
-          <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
+          <p className="mt-1 text-sm text-ink-secondary">{subtitle}</p>
         )}
       </div>
       {action && <div className="flex-shrink-0">{action}</div>}

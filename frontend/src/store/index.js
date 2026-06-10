@@ -249,6 +249,7 @@ export const useExpenseStore = create((set, get) => ({
       toast.success(`Expense "${res.data.description}" added!`);
       await get().fetchBalances(data.groupId);
       useGamificationStore.getState().refreshAfterAction();
+      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
       return res.data;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to add expense');
@@ -264,6 +265,7 @@ export const useExpenseStore = create((set, get) => ({
       }));
       toast.success('Expense updated!');
       await get().fetchBalances(data.groupId);
+      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
       return res.data;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to update expense');
@@ -277,6 +279,7 @@ export const useExpenseStore = create((set, get) => ({
       set(state => ({ expenses: state.expenses.filter(e => e.id !== id) }));
       toast.success('Expense deleted');
       if (groupId) await get().fetchBalances(groupId);
+      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
     } catch {
       toast.error('Failed to delete expense');
     }
@@ -313,11 +316,45 @@ export const useSettlementStore = create((set) => ({
     }
   },
 
+  fetchMySettlements: async (params = {}) => {
+    set({ loading: true });
+    try {
+      const res = await settlementAPI.getMy({ limit: 100, ...params });
+      set({ loading: false });
+      return res.data || [];
+    } catch {
+      set({ loading: false });
+      return [];
+    }
+  },
+
+  fetchGroupOptimization: async (groupId) => {
+    try {
+      const summaryRes = await settlementAPI.getOptimizationSummary(groupId);
+      const summary = summaryRes.data;
+      set({
+        optimizedDebts: summary.transactions || [],
+        optimizationSummary: summary,
+      });
+      return summary;
+    } catch {
+      set({ optimizedDebts: [], optimizationSummary: null });
+      return null;
+    }
+  },
+
+  clearGroupOptimization: () => set({ optimizedDebts: [], optimizationSummary: null }),
+
+  updateSettlementInList: (updated) => set((state) => ({
+    settlements: state.settlements.map((s) => (s.id === updated.id ? updated : s)),
+  })),
+
   initiatePayment: async (data) => {
     try {
       const res = await settlementAPI.initiatePayment(data);
       set(state => ({ settlements: [res.data, ...state.settlements] }));
       toast.success('Payment marked as sent! Waiting for confirmation.');
+      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
       return res.data;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to initiate payment');
@@ -339,6 +376,7 @@ export const useSettlementStore = create((set) => ({
         optimizedDebts: summary.transactions || [],
         optimizationSummary: summary,
       });
+      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
       return res.data;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to confirm payment');
@@ -353,6 +391,7 @@ export const useSettlementStore = create((set) => ({
         settlements: state.settlements.map(s => s.id === settlementId ? res.data : s),
       }));
       toast.error('Payment declined.');
+      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
       return res.data;
     } catch {
       toast.error('Failed to decline payment');
@@ -375,6 +414,19 @@ export const useAnalyticsStore = create((set) => ({
       const [mRes, cRes] = await Promise.all([
         analyticsAPI.getMonthly(groupId),
         analyticsAPI.getCategory(groupId),
+      ]);
+      set({ monthly: mRes.data, category: cRes.data, loading: false });
+    } catch {
+      set({ loading: false });
+    }
+  },
+
+  fetchMyAnalytics: async () => {
+    set({ loading: true });
+    try {
+      const [mRes, cRes] = await Promise.all([
+        analyticsAPI.getMyMonthly(),
+        analyticsAPI.getMyCategory(),
       ]);
       set({ monthly: mRes.data, category: cRes.data, loading: false });
     } catch {

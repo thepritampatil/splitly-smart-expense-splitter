@@ -73,30 +73,30 @@ export default function DashboardInsights({
       transition={{ duration: 0.25 }}
       className="mb-7 grid gap-5 lg:grid-cols-2"
     >
-      <ChartReveal delay={0.05} className="glass-card p-5">
+      <ChartReveal delay={0.05} className="card-premium p-5 transition-shadow hover:shadow-card-hover">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <TrendingUp size={16} className="text-brand-400" /> Spending trend
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <TrendingUp size={16} className="text-brand-600" /> Spending trend
           </h3>
-          <Link to="/analytics" className="text-xs text-brand-400 hover:text-brand-300">
+          <Link to="/analytics" className="text-xs font-medium text-brand-600 hover:text-brand-700">
             Full analytics →
           </Link>
         </div>
         {monthlyData.length === 0 ? (
-          <p className="py-10 text-center text-xs text-slate-500">No monthly data yet</p>
+          <p className="py-10 text-center text-xs text-ink-muted">No monthly data yet</p>
         ) : (
           <ResponsiveContainer width="100%" height={200}>
             <AreaChart data={monthlyData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#6366f1" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#7C5CFF" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="#7C5CFF" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
-              <XAxis dataKey="month" tick={{ fill: '#64748b', fontSize: 10 }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+              <XAxis dataKey="month" tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} />
               <YAxis
-                tick={{ fill: '#64748b', fontSize: 10 }}
+                tick={{ fill: '#94A3B8', fontSize: 10 }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={v => `₹${v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}`}
@@ -105,10 +105,10 @@ export default function DashboardInsights({
               <Area
                 type="monotone"
                 dataKey="amount"
-                stroke="#818cf8"
+                stroke="#7C5CFF"
                 strokeWidth={2.5}
                 fill={`url(#${gradientId})`}
-                dot={{ fill: '#6366f1', r: 3 }}
+                dot={{ fill: '#7C5CFF', r: 3 }}
                 isAnimationActive={chartAnimate}
                 animationDuration={CHART_ANIMATION_MS}
                 animationEasing="ease-out"
@@ -118,12 +118,12 @@ export default function DashboardInsights({
         )}
       </ChartReveal>
 
-      <ChartReveal delay={0.12} className="glass-card p-5">
-        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
-          <PieIcon size={16} className="text-emerald-400" /> By category
+      <ChartReveal delay={0.12} className="card-premium p-5 transition-shadow hover:shadow-card-hover">
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-ink">
+          <PieIcon size={16} className="text-accent-dark" /> By category
         </h3>
         {categoryData.length === 0 ? (
-          <p className="py-10 text-center text-xs text-slate-500">No category data yet</p>
+          <p className="py-10 text-center text-xs text-ink-muted">No category data yet</p>
         ) : (
           <div className="flex flex-col items-center gap-4 sm:flex-row">
             <ResponsiveContainer width={160} height={160}>
@@ -160,10 +160,10 @@ export default function DashboardInsights({
                     className="h-2.5 w-2.5 shrink-0 rounded-full"
                     style={{ background: c.fill || CHART_COLORS[i % CHART_COLORS.length] }}
                   />
-                  <span className="flex-1 truncate text-xs text-slate-300">
+                  <span className="flex-1 truncate text-xs text-ink-secondary">
                     {c.emoji} {c.name}
                   </span>
-                  <span className="text-xs font-medium text-white">
+                  <span className="text-xs font-medium text-ink">
                     ₹{c.value.toLocaleString('en-IN')}
                   </span>
                 </motion.div>

@@ -51,16 +51,16 @@ export function Modal({ isOpen = true, onClose, title, children, size = 'md' }) 
             onClick={e => e.stopPropagation()}
           >
             {title && (
-              <div className="modal-header border-b border-white/5 p-5">
+              <div className="modal-header border-b border-line p-5">
                 {isMobile && <div className="modal-drag-handle mx-auto mb-3" aria-hidden />}
                 <div className="flex items-center justify-between gap-3">
-                  <h2 id="modal-title" className="font-semibold text-white text-base">{title}</h2>
+                  <h2 id="modal-title" className="text-base font-semibold text-ink">{title}</h2>
                   {onClose && (
                     <button
                       type="button"
                       onClick={onClose}
                       aria-label="Close dialog"
-                      className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-white/5 hover:text-white touch-manipulation"
+                      className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-canvas hover:text-ink touch-manipulation"
                     >
                       <X size={18} />
                     </button>
@@ -177,15 +177,15 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action, emo
       transition={{ type: 'spring', damping: 24, stiffness: 280 }}
       className="flex flex-col items-center justify-center px-4 py-16 text-center"
     >
-      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/[0.06] bg-gradient-to-br from-dark-600/80 to-dark-700/40 shadow-glow-sm backdrop-blur-md">
+      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-gradient-to-br from-brand-50 to-accent-light shadow-glow-sm">
         {emoji ? (
           <span className="text-3xl" role="img" aria-hidden>{emoji}</span>
         ) : (
-          <Icon size={28} className="text-slate-500" />
+          <Icon size={28} className="text-ink-muted" />
         )}
       </div>
-      <h3 className="font-display mb-1.5 font-semibold text-white">{title}</h3>
-      <p className="mb-4 max-w-sm text-sm leading-relaxed text-slate-500">{description}</p>
+      <h3 className="font-display mb-1.5 font-semibold text-ink">{title}</h3>
+      <p className="mb-4 max-w-sm text-sm leading-relaxed text-ink-secondary">{description}</p>
       {action}
     </motion.div>
   );
@@ -198,11 +198,11 @@ export function PageHeader({ title, subtitle, action, emoji }) {
   return (
     <div className="mb-6 flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+        <h1 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
           {emoji && <span className="mr-1.5">{emoji}</span>}
           {title}
         </h1>
-        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-sm text-ink-secondary">{subtitle}</p>}
       </div>
       {action && <div className="flex-shrink-0">{action}</div>}
     </div>
@@ -210,16 +210,18 @@ export function PageHeader({ title, subtitle, action, emoji }) {
 }
 
 export { default as PageTitle } from './PageTitle';
+export { Card, MotionCard, SectionHeader, KpiCard, IconButton, ProgressBar } from './primitives';
 
 // =============================================
 // STAT CARD
 // =============================================
 export function StatCard({ label, value, count, formatCount, sub, icon: Icon, color = 'brand', trend }) {
   const colors = {
-    brand:   { bg: 'bg-brand-500/10',   text: 'text-brand-400',   ring: 'ring-brand-500/20' },
-    green:   { bg: 'bg-emerald-500/10', text: 'text-emerald-400', ring: 'ring-emerald-500/20' },
-    red:     { bg: 'bg-rose-500/10',    text: 'text-rose-400',    ring: 'ring-rose-500/20' },
-    yellow:  { bg: 'bg-amber-500/10',   text: 'text-amber-400',   ring: 'ring-amber-500/20' },
+    brand:   { bg: 'bg-brand-50',   text: 'text-brand-600',   ring: 'ring-brand-100' },
+    green:   { bg: 'bg-success-light', text: 'text-emerald-600', ring: 'ring-success/20' },
+    red:     { bg: 'bg-danger-light',    text: 'text-red-600',    ring: 'ring-danger/20' },
+    yellow:  { bg: 'bg-warning-light',   text: 'text-amber-600',   ring: 'ring-warning/20' },
+    accent:  { bg: 'bg-accent-light', text: 'text-accent-dark', ring: 'ring-accent/20' },
   };
   const c = colors[color] || colors.brand;
 
@@ -231,9 +233,9 @@ export function StatCard({ label, value, count, formatCount, sub, icon: Icon, co
   ) : value;
 
   return (
-    <div className="stat-card">
+    <div className="stat-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
       <div className="relative z-10 mb-3 flex items-start justify-between">
-        <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-ink-muted">{label}</p>
         {Icon && (
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
@@ -245,10 +247,10 @@ export function StatCard({ label, value, count, formatCount, sub, icon: Icon, co
           </motion.div>
         )}
       </div>
-      <p className="relative z-10 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{valueNode}</p>
-      {sub && <p className="relative z-10 mt-1.5 text-xs text-slate-500">{sub}</p>}
+      <p className="relative z-10 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{valueNode}</p>
+      {sub && <p className="relative z-10 mt-1.5 text-xs text-ink-secondary">{sub}</p>}
       {trend != null && (
-        <p className="relative z-10 mt-1 text-xs text-emerald-400">{trend}</p>
+        <p className="relative z-10 mt-1 text-xs font-medium text-success">{trend}</p>
       )}
     </div>
   );
@@ -293,7 +295,7 @@ export function Section({ title, action, children, className = '' }) {
     <div className={className}>
       {(title || action) && (
         <div className="flex items-center justify-between mb-3">
-          {title && <h3 className="text-sm font-semibold text-slate-300">{title}</h3>}
+          {title && <h3 className="text-sm font-semibold text-ink">{title}</h3>}
           {action && <div>{action}</div>}
         </div>
       )}
@@ -312,7 +314,7 @@ export const CATEGORY_CONFIG = {
   TRAVEL:     { emoji: '🚕', label: 'Travel',     color: 'text-emerald-400' },
   SHOPPING:   { emoji: '🛍️', label: 'Shopping',   color: 'text-pink-400' },
   RENT:       { emoji: '🏠', label: 'Rent',       color: 'text-amber-400' },
-  OTHER:      { emoji: '📦', label: 'Other',      color: 'text-slate-400' },
+  OTHER:      { emoji: '📦', label: 'Other',      color: 'text-ink-muted' },
 };
 
 export const GROUP_TYPE_CONFIG = {
@@ -330,7 +332,7 @@ export const GROUP_TYPE_CONFIG = {
 export function ConfirmDialog({ isOpen, onClose, onConfirm, title, message, confirmLabel = 'Confirm', danger = false }) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm">
-      <p className="text-sm text-slate-400 mb-5">{message}</p>
+      <p className="mb-5 text-sm text-ink-secondary">{message}</p>
       <div className="flex gap-3 justify-end">
         <button onClick={onClose} className="btn-secondary text-sm">Cancel</button>
         <button onClick={onConfirm} className={danger ? 'btn-danger text-sm' : 'btn-primary text-sm'}>

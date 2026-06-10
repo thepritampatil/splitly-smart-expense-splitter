@@ -1,14 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Wallet, TrendingUp, Settings, Bell, Users, LogOut } from 'lucide-react';
+import { X, Bell, Users, LogOut } from 'lucide-react';
 import { useAuthStore } from '../../store';
-
-const LINKS = [
-  { to: '/settlements', icon: Wallet, label: 'Settlements' },
-  { to: '/analytics', icon: TrendingUp, label: 'Analytics' },
-  { to: '/invites', icon: Bell, label: 'Invitations' },
-  { to: '/settings', icon: Settings, label: 'Settings' },
-];
+import { MORE_MENU_ITEMS } from '../../config/navConfig';
 
 export default function MoreMenuSheet({ open, onClose, onNewGroup, inviteCount = 0 }) {
   const { logout } = useAuthStore();
@@ -30,7 +24,7 @@ export default function MoreMenuSheet({ open, onClose, onNewGroup, inviteCount =
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-50 bg-ink/30 backdrop-blur-sm lg:hidden"
             onClick={onClose}
           />
           <motion.div
@@ -41,15 +35,15 @@ export default function MoreMenuSheet({ open, onClose, onNewGroup, inviteCount =
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-            className="fixed bottom-0 left-0 right-0 z-50 rounded-t-2xl border border-white/8 bg-dark-800 pb-safe lg:hidden"
+            className="fixed bottom-0 left-0 right-0 z-50 rounded-t-2xl border border-line bg-surface pb-safe shadow-elevated lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-white/5 px-5 py-4">
-              <h2 className="font-semibold text-white">More</h2>
+            <div className="flex items-center justify-between border-b border-line px-5 py-4">
+              <h2 className="font-semibold text-ink">More</h2>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-white/5 hover:text-white touch-manipulation"
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-canvas hover:text-ink touch-manipulation"
               >
                 <X size={20} />
               </button>
@@ -58,22 +52,22 @@ export default function MoreMenuSheet({ open, onClose, onNewGroup, inviteCount =
               <button
                 type="button"
                 onClick={() => { onNewGroup(); onClose(); }}
-                className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-left text-sm font-medium text-white hover:bg-white/5 touch-manipulation"
+                className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-left text-sm font-medium text-ink hover:bg-canvas touch-manipulation"
               >
-                <Users size={18} className="text-brand-400" />
+                <Users size={18} className="text-brand-600" />
                 New Group
               </button>
-              {LINKS.map(({ to, icon: Icon, label }) => (
+              {MORE_MENU_ITEMS.map(({ to, icon: Icon, label }) => (
                 <Link
                   key={to}
                   to={to}
                   onClick={onClose}
-                  className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-sm text-slate-300 hover:bg-white/5 hover:text-white touch-manipulation"
+                  className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-sm text-ink-secondary hover:bg-canvas hover:text-ink touch-manipulation"
                 >
-                  <Icon size={18} className="text-slate-500" />
+                  <Icon size={18} className="text-ink-muted" />
                   {label}
                   {to === '/invites' && inviteCount > 0 && (
-                    <span className="ml-auto rounded-full bg-rose-500/20 px-2 py-0.5 text-xs font-medium text-rose-400">
+                    <span className="ml-auto rounded-full bg-danger-light px-2 py-0.5 text-xs font-medium text-danger">
                       {inviteCount}
                     </span>
                   )}
@@ -82,7 +76,7 @@ export default function MoreMenuSheet({ open, onClose, onNewGroup, inviteCount =
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-sm text-rose-400 hover:bg-rose-500/10 touch-manipulation"
+                className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-sm text-danger hover:bg-danger-light touch-manipulation"
               >
                 <LogOut size={18} />
                 Log out
