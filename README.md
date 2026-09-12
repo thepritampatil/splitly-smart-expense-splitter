@@ -1,4 +1,4 @@
-# Splitly — Collaborative Expense & Settlement Platform
+# SplitNest — Collaborative Expense & Settlement Platform
 
 > A full-stack, production-ready SaaS application for groups to split expenses, track balances, and settle debts transparently.
 
