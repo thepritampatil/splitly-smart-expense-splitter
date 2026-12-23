@@ -15,7 +15,7 @@ export function exportAnalyticsReport({
   categoryConfig = {},
 }) {
   const lines = [
-    `Splitly Analytics Report — ${groupName || 'Group'}`,
+    `SplitNest Analytics Report — ${groupName || 'Group'}`,
     `Generated,${new Date().toISOString()}`,
     '',
     'Monthly Spending',
@@ -34,7 +34,7 @@ export function exportAnalyticsReport({
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `splitly-analytics-${(groupName || 'group').replace(/\s+/g, '-').toLowerCase()}.csv`;
+  link.download = `splitnest-analytics-${(groupName || 'group').replace(/\s+/g, '-').toLowerCase()}.csv`;
   link.click();
   URL.revokeObjectURL(url);
 }

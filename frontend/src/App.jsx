@@ -9,11 +9,13 @@ import SignupPage from './pages/SignupPage';
 import Dashboard from './pages/Dashboard';
 import GroupsPage from './pages/GroupsPage';
 import GroupDetailPage from './pages/GroupDetailPage';
+import GroupBudgetsPage from './pages/GroupBudgetsPage';
 import SettlementsPage from './pages/SettlementsPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import ActivityPage from './pages/ActivityPage';
 import SettingsPage from './pages/SettingsPage';
 import InvitesPage from './pages/InvitesPage';
+import InsightsPage from './pages/InsightsPage';
 
 function ProtectedRoute({ children }) {
   const isAuthenticated = useAuthStore(s => s.isAuthenticated);
@@ -75,11 +77,13 @@ export default function App() {
           <Route path="dashboard"            element={<Dashboard />} />
           <Route path="groups"               element={<GroupsPage />} />
           <Route path="groups/:id"           element={<GroupDetailPage />} />
+          <Route path="groups/:id/budgets"   element={<GroupBudgetsPage />} />
           <Route path="settlements"          element={<SettlementsPage />} />
           <Route path="analytics"            element={<AnalyticsPage />} />
           <Route path="activity"             element={<ActivityPage />} />
           <Route path="settings"             element={<SettingsPage />} />
           <Route path="invites"              element={<InvitesPage />} />
+          <Route path="insights"             element={<InsightsPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

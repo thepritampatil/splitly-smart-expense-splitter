@@ -4,6 +4,7 @@ import {
   Settings, Bell, Plus, LogOut,
 } from 'lucide-react';
 import { useAuthStore } from '../../store';
+import { useTheme } from '../../context/ThemeContext';
 
 const MAIN_ITEMS = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -44,15 +45,14 @@ function RailLink({ to, icon: Icon, label, badge }) {
 export default function SideRail({ onAddExpense, inviteCount = 0 }) {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
+  const { isDark } = useTheme();
 
   return (
     <aside
       className="shell-sidebar hidden md:flex lg:hidden w-[72px] flex-shrink-0 flex-col items-center gap-1 py-4"
       aria-label="Compact navigation"
     >
-      <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-primary text-sm font-bold text-white shadow-md">
-        S
-      </div>
+      <img src={isDark ? '/icon-dark.png' : '/icon-light.png'} alt="SplitNest" className="mb-3 h-9 w-9 shrink-0" />
 
       <button
         type="button"

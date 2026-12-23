@@ -6,7 +6,7 @@ export const LANDING_NAV_LINKS = [
   { label: 'Features', href: '#features' },
   { label: 'How it Works', href: '#how-it-works' },
   { label: 'Use Cases', href: '#use-cases' },
-  { label: 'Why Splitly', href: '#features' },
+  { label: 'Why SplitNest', href: '#features' },
 ];
 
 export const LANDING_FEATURES = [

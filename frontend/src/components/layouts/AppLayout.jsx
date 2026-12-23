@@ -49,8 +49,8 @@ export default function AppLayout() {
 
   useEffect(() => {
     const openExpense = () => setShowExpenseModal(true);
-    window.addEventListener('splitly:open-expense-modal', openExpense);
-    return () => window.removeEventListener('splitly:open-expense-modal', openExpense);
+    window.addEventListener('splitnest:open-expense-modal', openExpense);
+    return () => window.removeEventListener('splitnest:open-expense-modal', openExpense);
   }, []);
 
   const sidebarProps = {

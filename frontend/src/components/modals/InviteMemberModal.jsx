@@ -90,7 +90,7 @@ export default function InviteMemberModal({ groupId, onClose }) {
       )}
 
       <p className="mt-3 text-xs text-ink-muted">
-        The user must have a Splitly account. They&apos;ll need to accept the invite.
+        The user must have a SplitNest account. They&apos;ll need to accept the invite.
       </p>
     </Modal>
   );

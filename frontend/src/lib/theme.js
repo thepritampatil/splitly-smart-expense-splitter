@@ -1,5 +1,5 @@
 /**
- * Splitly V2 design tokens — fintech SaaS light theme
+ * SplitNest V2 design tokens — fintech SaaS light theme
  */
 
 export const tokens = {

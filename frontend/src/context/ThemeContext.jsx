@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-export const THEME_STORAGE_KEY = 'splitly_theme';
+export const THEME_STORAGE_KEY = 'splitnest_theme';
 
 /** @typedef {'light' | 'dark' | 'system'} ThemePreference */
 /** @typedef {'light' | 'dark'} ResolvedTheme */

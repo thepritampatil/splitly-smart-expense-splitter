@@ -3,8 +3,10 @@ import { motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
 import AuthBrandPanel from './AuthBrandPanel';
 import { scaleIn } from '../../lib/motion';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function AuthLayout({ children, title, subtitle, linkText, link, linkTo }) {
+  const { isDark } = useTheme();
   return (
     <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-2">
       <AuthBrandPanel />
@@ -25,12 +27,9 @@ export default function AuthLayout({ children, title, subtitle, linkText, link, 
           animate="animate"
           className="relative w-full max-w-[420px]"
         >
-          <div className="mb-6 flex items-center justify-center gap-2 lg:hidden">
-            <Link to="/" className="flex items-center gap-2.5 transition-transform hover:scale-[1.02]">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-primary text-sm font-bold text-white shadow-md">
-                S
-              </div>
-              <span className="font-display text-xl font-bold text-ink">Splitly</span>
+          <div className="mb-6 flex items-center justify-center lg:hidden">
+            <Link to="/" className="flex items-center transition-transform hover:scale-[1.02]">
+              <img src={isDark ? '/logo-dark.png' : '/logo-light.png'} alt="SplitNest Logo" className="h-10 w-auto" />
             </Link>
           </div>
 

@@ -22,7 +22,7 @@ export default function LandingProductPreview() {
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-          <span className="ml-2 text-xs font-medium text-ink-muted">Splitly — Live preview</span>
+          <span className="ml-2 text-xs font-medium text-ink-muted">SplitNest — Live preview</span>
         </div>
 
         <div className="space-y-3 p-5">

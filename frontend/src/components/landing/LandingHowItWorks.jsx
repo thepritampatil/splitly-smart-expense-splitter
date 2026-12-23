@@ -14,7 +14,7 @@ export default function LandingHowItWorks() {
           className="mb-12 text-center"
         >
           <p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-600">Workflow</p>
-          <h2 className="text-3xl font-bold sm:text-4xl">How Splitly works</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl">How SplitNest works</h2>
           <p className="mt-3 text-ink-secondary">Five steps to fair, transparent expense sharing</p>
         </motion.div>
 

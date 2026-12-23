@@ -125,7 +125,7 @@ cd splitly/backend
 export SPRING_PROFILE=prod
 export DATABASE_URL=jdbc:postgresql://localhost:5432/splitlydb
 export DB_USERNAME=postgres
-export DB_PASSWORD=Patil@369
+export DB_PASSWORD=your_db_password_here
 ./mvnw spring-boot:run
 ```
 

@@ -79,7 +79,7 @@ export default function Dashboard() {
   };
 
   const handleAddExpense = useCallback(() => {
-    window.dispatchEvent(new CustomEvent('splitly:open-expense-modal'));
+    window.dispatchEvent(new CustomEvent('splitnest:open-expense-modal'));
   }, []);
 
   return (

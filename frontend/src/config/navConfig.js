@@ -1,15 +1,16 @@
 import {
   LayoutDashboard, Users, Wallet, TrendingUp, Activity,
-  Settings, Plus, MoreHorizontal, Bell,
+  Settings, Plus, MoreHorizontal, Bell, Lightbulb,
 } from 'lucide-react';
 
-export const SIDEBAR_COLLAPSED_KEY = 'splitly_sidebar_collapsed';
+export const SIDEBAR_COLLAPSED_KEY = 'splitnest_sidebar_collapsed';
 
 export const MAIN_NAV_ITEMS = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/groups', icon: Users, label: 'Groups' },
   { to: '/settlements', icon: Wallet, label: 'Settlements' },
   { to: '/analytics', icon: TrendingUp, label: 'Analytics' },
+  { to: '/insights', icon: Lightbulb, label: 'Insights' },
   { to: '/activity', icon: Activity, label: 'Activity' },
 ];
 
@@ -28,6 +29,7 @@ export const MOBILE_NAV_ITEMS = [
 
 export const MORE_MENU_ITEMS = [
   { to: '/analytics', icon: TrendingUp, label: 'Analytics' },
+  { to: '/insights', icon: Lightbulb, label: 'Insights' },
   { to: '/activity', icon: Activity, label: 'Activity' },
   { to: '/settings', icon: Settings, label: 'Settings' },
   { to: '/invites', icon: Bell, label: 'Invites' },
@@ -38,6 +40,7 @@ export const PAGE_TITLES = {
   '/groups': { mobile: 'Groups', desktop: 'Groups' },
   '/settlements': { mobile: 'Settlements', desktop: 'Settlements' },
   '/analytics': { mobile: 'Analytics', desktop: 'Analytics' },
+  '/insights': { mobile: 'Insights', desktop: 'AI Insights' },
   '/activity': { mobile: 'Activity', desktop: 'Activity' },
   '/settings': { mobile: 'Settings', desktop: 'Settings' },
   '/invites': { mobile: 'Invites', desktop: 'Invitations' },
@@ -54,6 +57,6 @@ export function getPageTitle(pathname, variant = 'mobile') {
     return variant === 'mobile' ? 'Group' : 'Group details';
   }
   const entry = PAGE_TITLES[pathname];
-  if (!entry) return 'Splitly';
+  if (!entry) return 'SplitNest';
   return variant === 'mobile' ? entry.mobile : entry.desktop;
 }

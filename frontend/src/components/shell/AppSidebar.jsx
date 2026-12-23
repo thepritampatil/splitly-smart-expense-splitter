@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '../../store';
 import { MAIN_NAV_ITEMS, ACCOUNT_NAV_ITEMS } from '../../config/navConfig';
+import { useTheme } from '../../context/ThemeContext';
 import SidebarGamificationCard from './SidebarGamificationCard';
 
 function NavItem({ to, icon: Icon, label, collapsed, badge }) {
@@ -45,6 +46,7 @@ export default function AppSidebar({
 }) {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
+  const { isDark } = useTheme();
   const [showUserMenu, setShowUserMenu] = useState(false);
 
   const handleLogout = () => {
@@ -52,14 +54,14 @@ export default function AppSidebar({
     navigate('/login');
   };
 
+  const iconSrc = isDark ? '/icon-dark.png' : '/icon-light.png';
+
   return (
     <div className="flex h-full flex-col">
       <div className={`flex items-center px-3 py-4 ${collapsed ? 'justify-center' : 'justify-between'}`}>
         <div className={`flex items-center gap-2.5 ${collapsed ? '' : 'min-w-0'}`}>
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-primary text-sm font-bold text-white shadow-md">
-            S
-          </div>
-          {!collapsed && <span className="truncate text-lg font-bold text-ink">Splitly</span>}
+          <img src={iconSrc} alt="SplitNest" className="h-9 w-9 shrink-0" />
+          {!collapsed && <span className="truncate text-lg font-bold text-ink font-display">SplitNest</span>}
         </div>
         {showCloseButton && (
           <button

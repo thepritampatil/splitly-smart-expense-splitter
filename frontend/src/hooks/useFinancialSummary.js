@@ -24,9 +24,9 @@ export function useFinancialSummary(groupId = null) {
   useEffect(() => {
     fetchSummary();
     const handleRefresh = () => fetchSummary();
-    window.addEventListener('splitly:refresh-financial', handleRefresh);
+    window.addEventListener('splitnest:refresh-financial', handleRefresh);
     return () => {
-      window.removeEventListener('splitly:refresh-financial', handleRefresh);
+      window.removeEventListener('splitnest:refresh-financial', handleRefresh);
     };
   }, [fetchSummary]);
 

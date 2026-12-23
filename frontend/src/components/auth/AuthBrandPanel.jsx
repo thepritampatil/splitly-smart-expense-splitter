@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Zap, Shield, Award, TrendingUp } from 'lucide-react';
 import { fadeUpItem } from '../../lib/motion';
+import { useTheme } from '../../context/ThemeContext';
 
 const HIGHLIGHTS = [
   { icon: Zap, label: 'Smart debt optimization', desc: 'Fewer payments to settle up' },
@@ -11,6 +12,9 @@ const HIGHLIGHTS = [
 ];
 
 export default function AuthBrandPanel() {
+  const { isDark } = useTheme();
+  const logoSrc = isDark ? '/logo-dark.png' : '/logo-light.png';
+
   return (
     <div className="relative hidden overflow-hidden border-r border-line bg-surface lg:flex lg:flex-col lg:justify-between">
       <div
@@ -24,11 +28,8 @@ export default function AuthBrandPanel() {
       />
 
       <div className="relative flex flex-1 flex-col justify-center px-10 py-12 xl:px-14">
-        <Link to="/" className="mb-10 inline-flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-primary text-sm font-bold text-white shadow-sm">
-            S
-          </div>
-          <span className="font-display text-xl font-bold text-ink">Splitly</span>
+        <Link to="/" className="mb-10 inline-flex items-center">
+          <img src={logoSrc} alt="SplitNest Logo" className="h-10 w-auto" />
         </Link>
 
         <motion.div variants={fadeUpItem} initial="initial" animate="animate">
@@ -85,7 +86,7 @@ export default function AuthBrandPanel() {
       </div>
 
       <p className="relative px-10 py-6 text-xs text-ink-muted xl:px-14">
-        © 2025 Splitly — Free collaborative expense platform
+        © 2025 SplitNest — Free collaborative expense platform
       </p>
     </div>
   );

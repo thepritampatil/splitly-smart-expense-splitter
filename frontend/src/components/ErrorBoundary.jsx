@@ -21,8 +21,8 @@ export default class ErrorBoundary extends Component {
             type="button"
             className="btn-primary text-sm"
             onClick={() => {
-              localStorage.removeItem('splitly_auth');
-              localStorage.removeItem('splitly_token');
+              localStorage.removeItem('splitnest_auth');
+              localStorage.removeItem('splitnest_token');
               window.location.href = '/';
             }}
           >

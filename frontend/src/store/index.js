@@ -35,9 +35,9 @@ export const useAuthStore = create(
         try {
           const res = await authAPI.signup(data);
           const { token, user } = res.data;
-          localStorage.setItem('splitly_token', token);
+          localStorage.setItem('splitnest_token', token);
           set({ user, token, isAuthenticated: true, loading: false });
-          toast.success(`Welcome to Splitly, ${user.fullName}! 🎉`);
+          toast.success(`Welcome to SplitNest, ${user.fullName}! 🎉`);
           return true;
         } catch (err) {
           const msg = authErrorMessage(err, 'Signup failed');
@@ -52,7 +52,7 @@ export const useAuthStore = create(
         try {
           const res = await authAPI.login(data);
           const { token, user } = res.data;
-          localStorage.setItem('splitly_token', token);
+          localStorage.setItem('splitnest_token', token);
           set({ user, token, isAuthenticated: true, loading: false });
           toast.success(`Welcome back, ${user.fullName}!`);
           return true;
@@ -65,7 +65,7 @@ export const useAuthStore = create(
       },
 
       logout: () => {
-        localStorage.removeItem('splitly_token');
+        localStorage.removeItem('splitnest_token');
         set({ user: null, token: null, isAuthenticated: false });
         toast.success('Logged out successfully');
       },
@@ -90,7 +90,7 @@ export const useAuthStore = create(
       },
     }),
     {
-      name: 'splitly_auth',
+      name: 'splitnest_auth',
       storage: createJSONStorage(() => ({
         getItem: (name) => {
           try {
@@ -106,7 +106,7 @@ export const useAuthStore = create(
       partialize: (state) => ({ user: state.user, token: state.token, isAuthenticated: state.isAuthenticated }),
       onRehydrateStorage: () => (_state, err) => {
         if (err) {
-          localStorage.removeItem('splitly_auth');
+          localStorage.removeItem('splitnest_auth');
         }
       },
     }
@@ -249,7 +249,7 @@ export const useExpenseStore = create((set, get) => ({
       toast.success(`Expense "${res.data.description}" added!`);
       await get().fetchBalances(data.groupId);
       useGamificationStore.getState().refreshAfterAction();
-      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
+      window.dispatchEvent(new CustomEvent('splitnest:refresh-financial'));
       return res.data;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to add expense');
@@ -265,7 +265,7 @@ export const useExpenseStore = create((set, get) => ({
       }));
       toast.success('Expense updated!');
       await get().fetchBalances(data.groupId);
-      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
+      window.dispatchEvent(new CustomEvent('splitnest:refresh-financial'));
       return res.data;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to update expense');
@@ -279,7 +279,7 @@ export const useExpenseStore = create((set, get) => ({
       set(state => ({ expenses: state.expenses.filter(e => e.id !== id) }));
       toast.success('Expense deleted');
       if (groupId) await get().fetchBalances(groupId);
-      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
+      window.dispatchEvent(new CustomEvent('splitnest:refresh-financial'));
     } catch {
       toast.error('Failed to delete expense');
     }
@@ -354,7 +354,7 @@ export const useSettlementStore = create((set) => ({
       const res = await settlementAPI.initiatePayment(data);
       set(state => ({ settlements: [res.data, ...state.settlements] }));
       toast.success('Payment marked as sent! Waiting for confirmation.');
-      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
+      window.dispatchEvent(new CustomEvent('splitnest:refresh-financial'));
       return res.data;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to initiate payment');
@@ -376,7 +376,7 @@ export const useSettlementStore = create((set) => ({
         optimizedDebts: summary.transactions || [],
         optimizationSummary: summary,
       });
-      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
+      window.dispatchEvent(new CustomEvent('splitnest:refresh-financial'));
       return res.data;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to confirm payment');
@@ -391,7 +391,7 @@ export const useSettlementStore = create((set) => ({
         settlements: state.settlements.map(s => s.id === settlementId ? res.data : s),
       }));
       toast.error('Payment declined.');
-      window.dispatchEvent(new CustomEvent('splitly:refresh-financial'));
+      window.dispatchEvent(new CustomEvent('splitnest:refresh-financial'));
       return res.data;
     } catch {
       toast.error('Failed to decline payment');
@@ -521,3 +521,118 @@ export const useUserStore = create((set) => ({
 
   clearSearch: () => set({ searchResults: [] }),
 }));
+
+// =============================================
+// BUDGET STORE
+// =============================================
+import { budgetAPI } from '../services/api';
+
+export const useBudgetStore = create((set, get) => ({
+  budgets: {},      // keyed by groupId
+  loading: false,
+
+  fetchBudgets: async (groupId) => {
+    set({ loading: true });
+    try {
+      const res = await budgetAPI.getByGroup(groupId);
+      set(state => ({
+        budgets: { ...state.budgets, [groupId]: res.data },
+        loading: false,
+      }));
+      return res.data;
+    } catch {
+      set({ loading: false });
+      return [];
+    }
+  },
+
+  createBudget: async (groupId, data) => {
+    try {
+      const res = await budgetAPI.create(groupId, data);
+      set(state => ({
+        budgets: {
+          ...state.budgets,
+          [groupId]: [res.data, ...(state.budgets[groupId] || [])],
+        },
+      }));
+      toast.success('Budget created!');
+      return res.data;
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to create budget');
+      return null;
+    }
+  },
+
+  updateBudget: async (groupId, budgetId, data) => {
+    try {
+      const res = await budgetAPI.update(groupId, budgetId, data);
+      set(state => ({
+        budgets: {
+          ...state.budgets,
+          [groupId]: (state.budgets[groupId] || []).map(b =>
+            b.id === budgetId ? res.data : b
+          ),
+        },
+      }));
+      toast.success('Budget updated!');
+      return res.data;
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to update budget');
+      return null;
+    }
+  },
+
+  deleteBudget: async (groupId, budgetId) => {
+    try {
+      await budgetAPI.remove(groupId, budgetId);
+      set(state => ({
+        budgets: {
+          ...state.budgets,
+          [groupId]: (state.budgets[groupId] || []).filter(b => b.id !== budgetId),
+        },
+      }));
+      toast.success('Budget deleted');
+    } catch {
+      toast.error('Failed to delete budget');
+    }
+  },
+
+  getBudgetsForGroup: (groupId) => (get().budgets[groupId] || []),
+}));
+
+// =============================================
+// INSIGHT STORE
+// =============================================
+import { insightAPI } from '../services/api';
+
+export const useInsightStore = create((set) => ({
+  myInsights: [],
+  groupInsights: {},
+  loading: false,
+  lastUpdated: null,
+
+  fetchMyInsights: async () => {
+    set({ loading: true });
+    try {
+      const res = await insightAPI.getMy();
+      set({ myInsights: res.data, loading: false, lastUpdated: new Date() });
+    } catch {
+      set({ loading: false });
+    }
+  },
+
+  fetchGroupInsights: async (groupId) => {
+    set({ loading: true });
+    try {
+      const res = await insightAPI.getByGroup(groupId);
+      set(state => ({
+        groupInsights: { ...state.groupInsights, [groupId]: res.data },
+        loading: false,
+        lastUpdated: new Date(),
+      }));
+    } catch {
+      set({ loading: false });
+    }
+  },
+}));
+

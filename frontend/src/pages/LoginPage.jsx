@@ -18,7 +18,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Welcome back"
-      subtitle="Sign in to your Splitly account"
+      subtitle="Sign in to your SplitNest account"
       linkText="Don't have an account?"
       link="Sign up"
       linkTo="/signup"

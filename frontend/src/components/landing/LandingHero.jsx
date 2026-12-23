@@ -53,7 +53,7 @@ export default function LandingHero() {
             variants={fadeUpItem}
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-secondary lg:mx-0 sm:text-lg"
           >
-            Splitly helps hostel mates, trip groups, and flatmates track shared spending,
+            SplitNest helps hostel mates, trip groups, and flatmates track shared spending,
             optimize settlements, and stay motivated with XP, badges, and trust scores.
           </motion.p>
 

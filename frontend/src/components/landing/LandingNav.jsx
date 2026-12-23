@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { LANDING_NAV_LINKS } from '../../lib/landingContent';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function LandingNav() {
   const [scrolled, setScrolled] = useState(false);
+  const { isDark } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -25,11 +27,9 @@ export default function LandingNav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-2.5 transition-transform hover:scale-[1.02]">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-primary text-sm font-bold text-white shadow-md shadow-brand-500/30">
-            S
-          </div>
-          <span className="font-display text-lg font-bold text-ink">Splitly</span>
+        <Link to="/" className="flex items-center transition-transform hover:scale-[1.02]">
+          <img src={isDark ? '/icon-dark.png' : '/icon-light.png'} alt="SplitNest" className="h-10 w-10 md:hidden" />
+          <img src={isDark ? '/logo-dark-nav.png' : '/logo-light-nav.png'} alt="SplitNest Logo" className="hidden h-12 w-auto md:block" />
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">

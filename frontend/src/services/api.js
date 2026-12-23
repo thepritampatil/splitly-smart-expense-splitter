@@ -12,7 +12,7 @@ const api = axios.create({
 // Request interceptor — attach JWT
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('splitly_token');
+    const token = localStorage.getItem('splitnest_token');
     if (token) config.headers.Authorization = `Bearer ${token}`;
     return config;
   },
@@ -30,8 +30,8 @@ api.interceptors.response.use(
       || error.config?.url?.includes('/auth/signup');
 
     if (status === 401 && !isAuthRoute) {
-      localStorage.removeItem('splitly_token');
-      localStorage.removeItem('splitly_auth');
+      localStorage.removeItem('splitnest_token');
+      localStorage.removeItem('splitnest_auth');
       window.location.href = '/';
       return Promise.reject(error);
     }
@@ -146,4 +146,35 @@ export const gamificationAPI = {
     api.get(`/gamification/group/${groupId}/leaderboard`, { params: { type } }),
 };
 
+// =============================================
+// BUDGETS
+// =============================================
+export const budgetAPI = {
+  getByGroup: (groupId)           => api.get(`/groups/${groupId}/budgets`),
+  getById:    (groupId, id)       => api.get(`/groups/${groupId}/budgets/${id}`),
+  create:     (groupId, data)     => api.post(`/groups/${groupId}/budgets`, data),
+  update:     (groupId, id, data) => api.put(`/groups/${groupId}/budgets/${id}`, data),
+  remove:     (groupId, id)       => api.delete(`/groups/${groupId}/budgets/${id}`),
+};
+
+// =============================================
+// RECEIPT SCAN
+// =============================================
+export const receiptAPI = {
+  scan: (formData) =>
+    api.post('/receipts/scan', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 45000, // OCR can be slow
+    }),
+};
+
+// =============================================
+// INSIGHTS
+// =============================================
+export const insightAPI = {
+  getMy:      ()        => api.get('/insights/me'),
+  getByGroup: (groupId) => api.get(`/insights/group/${groupId}`),
+};
+
 export default api;
+

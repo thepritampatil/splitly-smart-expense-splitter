@@ -1,3 +1,3 @@
-    #!/bin/sh
-    # Maven Wrapper script
-    exec mvn "$@"
+#!/bin/sh
+# Maven Wrapper stub — invokes system mvn (Docker builds install Maven directly)
+exec mvn "$@"

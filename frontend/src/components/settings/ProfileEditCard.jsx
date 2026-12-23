@@ -88,7 +88,7 @@ export function SignOutCard({ onLogout }) {
       <Card className="border-danger/20">
         <h2 className="mb-4 font-semibold text-ink">Sign out</h2>
         <button type="button" onClick={onLogout} className="btn-danger w-full justify-center py-2.5">
-          <LogOut size={16} /> Sign out of Splitly
+          <LogOut size={16} /> Sign out of SplitNest
         </button>
       </Card>
     </motion.div>
